@@ -19,6 +19,7 @@ END
 IF
 	AreaCheck("%BanditCamp%")
 	!Allegiance(Myself,ENEMY)   
+        Global("gonehostile","LOCALS",0)
    OR(11)
       AttackedBy([GOODCUTOFF.0.0.0.0.SUMMONED],DEFAULT)
       AttackedBy([PC],DEFAULT)
@@ -33,9 +34,10 @@ IF
       SpellCastOnMe([CHARMED],0)
 THEN
   RESPONSE #100
-    Enemy()
+    SetGlobal("gonehostile","LOCALS",1)
     SetGlobal("joinedbandits","GLOBAL",0)
     SetGlobal("DMWWbanditsalerted","GLOBAL",1)
+    Enemy()
     Continue()
 END
 
@@ -77,7 +79,7 @@ IF
 	Global("gonehostile","LOCALS",0)
 THEN
 	RESPONSE #100
-                 SetGlobal("gonehostile","LOCALS",1)
+                SetGlobal("gonehostile","LOCALS",1)
 		Enemy()
 		Continue()
 END
@@ -101,8 +103,10 @@ END LOOP
 	
 IF
 	Heard("Teven",1)
+	Global("gonehostile","LOCALS",0)
 THEN
 	RESPONSE #100
+                SetGlobal("gonehostile","LOCALS",1)
 		Enemy()
 END
 
